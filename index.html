@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Trick or Read</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="game retro" id="game" style="width:600px;height:400px;overflow:hidden;">
+    <div class="overlay" id="overlay">
+      <div class="overlay-card">
+        <div class="overlay-title">遊び方</div>
+        <div class="overlay-steps">
+          <div>① カードを選ぶ</div>
+          <div>② ▶ を押す</div>
+          <div>③ 結果を見る</div>
+        </div>
+        <button id="overlayStart" class="run" type="button">始める</button>
+      </div>
+    </div>
+    <!-- fixed 600x400 split layout -->
+    <div class="split-line" aria-hidden="true"></div>
+
+    <section class="top" id="topArea">
+      <div class="top-inner">
+        <div class="turn-box" id="turnBox">ターン <span id="turnLabel">1</span></div>
+        <div class="cpu-center">
+          <img class="avatar cpu" id="cpuFace" aria-label="cpu" src="" alt="CPU face" />
+          <div class="label small" id="cpuLabel">CPU</div>
+        </div>
+        <div class="cpu-candies" id="cpuLives" aria-label="cpu-lives"></div>
+      </div>
+    </section>
+
+    <section class="middle" id="middleArea">
+      <div class="result" id="result">⚔️</div>
+      <div class="burst" id="burst"></div>
+    </section>
+
+    <section class="bottom" id="bottomArea">
+      <div class="bottom-inner">
+        <div class="state-label" id="stateLabel">今は攻撃です</div>
+        <div class="player-avatar">
+          <img class="avatar player" id="playerFace" aria-label="player" src="" alt="Player face" />
+          <div class="label small" id="playerLabel">プレイヤー</div>
+        </div>
+
+        <div class="controls-left">
+          <div class="choices" id="choices"></div>
+          <div class="choices-help" id="choicesHelp">カードを選んで ▶ を押してください</div>
+          <button class="run" id="runBtn" type="button" aria-label="run">▶️</button>
+        </div>
+
+        <div class="player-candies" id="playerLives" aria-label="player-lives"></div>
+      </div>
+    </section>
+
+    <section class="final" id="final">
+      <div class="final-icon" id="finalIcon">🏆</div>
+      <button class="restart" id="restart" type="button" aria-label="restart">🔁</button>
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
